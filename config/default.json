@@ -1,0 +1,868 @@
+{
+  "schema_version": 3,
+  "assumptions": [
+    "ALL VALUES ARE SIMULATION ASSUMPTIONS; NO FACTORY PARAMETERS ARE VERIFIED.",
+    "Initial configuration: 4 CNCs, 1 AMR, 1 loading area; all device counts are editable.",
+    "One workpiece type follows OP1 then OP2. CNC-1, CNC-3 and CNC-4 support OP1; CNC-2 supports OP2. Full Batch is configured per recipe; every default cycle lasts 60000 ms.",
+    "Fixture IDs identify prepared setup profiles; no fixture-change or shared physical-fixture inventory is modeled.",
+    "Every AMR can serve all configured endpoints. Source slots remain reserved for return.",
+    "Bounded enumeration with initial Top-K 12: at most 3 CNC visits and 2 Loading Area visits. Mixed Model/OP payload is a simulator assumption; batches remain homogeneous."
+  ],
+  "simulation": {
+    "tick_ms": 100,
+    "seed": 42
+  },
+  "config": {
+    "models": {
+      "PART": {
+        "routing": [
+          "OP1",
+          "OP2"
+        ]
+      }
+    },
+    "work_orders": {
+      "WO-1": {
+        "model_id": "PART",
+        "quantity": 24
+      }
+    },
+    "lots": {
+      "LOT-1": {
+        "work_order_id": "WO-1"
+      }
+    },
+    "programs": {
+      "P1": {
+        "revision": "r1"
+      },
+      "P2": {
+        "revision": "r1"
+      }
+    },
+    "fixtures": {
+      "F4": {
+        "cavity_ids": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ]
+      },
+      "F6": {
+        "cavity_ids": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6"
+        ]
+      }
+    },
+    "recipes": {
+      "R1": {
+        "cnc_id": "CNC-1",
+        "model_id": "PART",
+        "operation_id": "OP1",
+        "program_id": "P1",
+        "program_revision": "r1",
+        "fixture_id": "F6",
+        "cavity_ids": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6"
+        ],
+        "cycle_ms": 60000
+      },
+      "R2": {
+        "cnc_id": "CNC-2",
+        "model_id": "PART",
+        "operation_id": "OP2",
+        "program_id": "P2",
+        "program_revision": "r1",
+        "fixture_id": "F4",
+        "cavity_ids": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "cycle_ms": 60000
+      },
+      "R3": {
+        "cnc_id": "CNC-3",
+        "model_id": "PART",
+        "operation_id": "OP1",
+        "program_id": "P1",
+        "program_revision": "r1",
+        "fixture_id": "F6",
+        "cavity_ids": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6"
+        ],
+        "cycle_ms": 60000
+      },
+      "R4": {
+        "cnc_id": "CNC-4",
+        "model_id": "PART",
+        "operation_id": "OP1",
+        "program_id": "P1",
+        "program_revision": "r1",
+        "fixture_id": "F4",
+        "cavity_ids": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "cycle_ms": 60000
+      }
+    },
+    "cncs": {
+      "CNC-1": {
+        "cavity_ids": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6"
+        ],
+        "initial_setup": {
+          "program_id": "P1",
+          "program_revision": "r1",
+          "fixture_id": "F6",
+          "confirmed": true
+        },
+        "program_changes": []
+      },
+      "CNC-2": {
+        "cavity_ids": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "initial_setup": {
+          "program_id": "P2",
+          "program_revision": "r1",
+          "fixture_id": "F4",
+          "confirmed": true
+        },
+        "program_changes": []
+      },
+      "CNC-3": {
+        "cavity_ids": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6"
+        ],
+        "initial_setup": {
+          "program_id": "P1",
+          "program_revision": "r1",
+          "fixture_id": "F6",
+          "confirmed": true
+        },
+        "program_changes": []
+      },
+      "CNC-4": {
+        "cavity_ids": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "initial_setup": {
+          "program_id": "P1",
+          "program_revision": "r1",
+          "fixture_id": "F4",
+          "confirmed": true
+        },
+        "program_changes": []
+      }
+    },
+    "amrs": {
+      "AMR-1": {
+        "slot_ids": [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "a7",
+          "a8",
+          "a9"
+        ],
+        "serves": [
+          {
+            "kind": "loading_area",
+            "id": "LA-1"
+          },
+          {
+            "kind": "cnc",
+            "id": "CNC-1"
+          },
+          {
+            "kind": "cnc",
+            "id": "CNC-2"
+          },
+          {
+            "kind": "cnc",
+            "id": "CNC-3"
+          },
+          {
+            "kind": "cnc",
+            "id": "CNC-4"
+          }
+        ],
+        "empty_travel_ms": 1200,
+        "allow_mixed_payload": true
+      }
+    },
+    "loading_areas": {
+      "LA-1": {
+        "slot_ids": [
+          "s001",
+          "s002",
+          "s003",
+          "s004",
+          "s005",
+          "s006",
+          "s007",
+          "s008",
+          "s009",
+          "s010",
+          "s011",
+          "s012",
+          "s013",
+          "s014",
+          "s015",
+          "s016",
+          "s017",
+          "s018",
+          "s019",
+          "s020",
+          "s021",
+          "s022",
+          "s023",
+          "s024",
+          "s025",
+          "s026",
+          "s027",
+          "s028",
+          "s029",
+          "s030"
+        ],
+        "cargo_place_ms": 1000
+      }
+    },
+    "transport_timings": [
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "loading_area",
+          "id": "LA-1"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-1"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-1"
+        },
+        "destination": {
+          "kind": "loading_area",
+          "id": "LA-1"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "loading_area",
+          "id": "LA-1"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-2"
+        },
+        "travel_ms": 10500,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-2"
+        },
+        "destination": {
+          "kind": "loading_area",
+          "id": "LA-1"
+        },
+        "travel_ms": 10500,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "loading_area",
+          "id": "LA-1"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-3"
+        },
+        "travel_ms": 11000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-3"
+        },
+        "destination": {
+          "kind": "loading_area",
+          "id": "LA-1"
+        },
+        "travel_ms": 11000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "loading_area",
+          "id": "LA-1"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-4"
+        },
+        "travel_ms": 11500,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-4"
+        },
+        "destination": {
+          "kind": "loading_area",
+          "id": "LA-1"
+        },
+        "travel_ms": 11500,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-1"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-2"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-1"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-3"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-1"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-4"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-2"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-1"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-2"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-3"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-2"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-4"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-3"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-1"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-3"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-2"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-3"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-4"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-4"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-1"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-4"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-2"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      },
+      {
+        "amr_id": "AMR-1",
+        "source": {
+          "kind": "cnc",
+          "id": "CNC-4"
+        },
+        "destination": {
+          "kind": "cnc",
+          "id": "CNC-3"
+        },
+        "travel_ms": 10000,
+        "pick_ms": 1000,
+        "place_ms": 1000
+      }
+    ]
+  },
+  "workpieces": {
+    "w001": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s001"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w002": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s002"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w003": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s003"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w004": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s004"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w005": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s005"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w006": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s006"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w007": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s007"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w008": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s008"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w009": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s009"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w010": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s010"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w011": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s011"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w012": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s012"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w013": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s013"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w014": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s014"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w015": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s015"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w016": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s016"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w017": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s017"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w018": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s018"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w019": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s019"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w020": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s020"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w021": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s021"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w022": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s022"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w023": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s023"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    },
+    "w024": {
+      "lot_id": "LOT-1",
+      "location": {
+        "certainty": "known",
+        "position": {
+          "kind": "loading_slot",
+          "area_id": "LA-1",
+          "slot_id": "s024"
+        }
+      },
+      "next_operation": 0,
+      "quality": "ok"
+    }
+  }
+}
